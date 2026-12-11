@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rivalradar"
+version = "0.1.0"
+description = "Watch competitors the polite way — sitemaps, RSS/changelogs, robots-respecting page snapshots — and get a diff report when pages, pricing or positioning change."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sameer Alam" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["competitor-monitoring", "sitemap", "rss", "diff", "marketing", "robots-txt"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://github.com/Crynge/rivalradar"
+
+[project.scripts]
+rivalradar = "rivalradar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

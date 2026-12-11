@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Your watch list and snapshot history are strategy — keep them out of
+# public repos. (In a private repo you may want to track both on purpose;
+# see examples/github-actions.yml.)
+rivalradar.toml
+.rivalradar.db
+reports/

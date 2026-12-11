@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Acme changelog</title>
+    <link>https://acme.example/changelog</link>
+    <item>
+      <title>Salesforce sync and Enterprise plan</title>
+      <link>https://acme.example/changelog/salesforce-enterprise</link>
+      <guid>acme-2026-12-salesforce</guid>
+      <pubDate>Wed, 10 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Reminders get smarter</title>
+      <link>https://acme.example/changelog/reminders</link>
+      <guid>acme-2026-11-reminders</guid>
+      <pubDate>Tue, 18 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

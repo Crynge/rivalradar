@@ -1,0 +1,41 @@
+# Weekly competitor diff, committed back to your (private) repo.
+# Copy to .github/workflows/rivalradar.yml in a repo that contains
+# rivalradar.toml and .rivalradar.db. Keep that repo private — your rival
+# list and snapshot history are your business.
+#
+# Politeness note: weekly is plenty for pricing/positioning. Don't crank
+# this to hourly; the sites you watch are somebody's production servers.
+name: rivalradar
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot-and-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install rivalradar
+        run: pip install git+https://github.com/Crynge/rivalradar
+      - name: Snapshot
+        run: rivalradar snapshot
+      - name: Diff
+        run: |
+          mkdir -p reports
+          rivalradar diff --out "reports/$(date -u +%F).md" || true
+          cat reports/*.md | tail -n 200 >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit snapshot and report
+        run: |
+          git config user.name "rivalradar"
+          git config user.email "rivalradar@users.noreply.github.com"
+          git add .rivalradar.db reports/
+          git commit -m "rivalradar: $(date -u +%F)" || echo "nothing to commit"
+          git push
