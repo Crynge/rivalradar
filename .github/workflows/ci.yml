@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # No dependencies to install, and the tests never leave localhost.
+      - name: Tests (offline)
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Offline demo end to end
+        run: python examples/demo.py
+      - name: Package installs and CLI answers
+        run: |
+          pip install .
+          rivalradar --version
+          rivalradar --help
